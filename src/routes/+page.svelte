@@ -250,7 +250,7 @@
       </nav>
     </div>
     <p class="wrap legal">
-      © {year} ExaminU · Built by <a href="https://x.com/MarveyGold" target="_blank" rel="noopener noreferrer">Marvey Gold </a> <br /> Illustrations and icons by
+      © {year} ExaminU · Built by <a href="https://x.com/MarveyGold_Ts" target="_blank" rel="noopener noreferrer">Marvey Gold </a> <br /> Illustrations and icons by
       <a
         href="https://www.freepik.com"
         target="_blank"
