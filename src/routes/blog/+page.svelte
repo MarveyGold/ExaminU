@@ -2,7 +2,7 @@
   import { Navbar, Card, Chip, Block } from "konsta/svelte";
   import { getPosts } from "#lib/blog/blog.remote.ts";
 
-  const posts = await getPosts();
+  const posts = $derived(await getPosts());
 </script>
 
 <svelte:head>
@@ -15,15 +15,17 @@
 
 <Navbar title="ExaminU Blog" />
 
-{#each posts as post (post.id)}
+{#each await getPosts() as post (post.id)}
   <a href="/blog/{post.slug}" class="block no-underline">
-    <Card
-      header={post.publishedAt?.toLocaleDateString("en-NG", {
-        dateStyle: "medium",
-      })}
-    >
+    <Card>
+      {#snippet header()}
+        {post.publishedAt?.toLocaleDateString("en-NG", { dateStyle: "medium" })}
+      {/snippet}
+
       <h2 class="text-lg font-semibold">{post.title}</h2>
-      <p class="mt-1 opacity-80">{post.excerpt}</p>
+      {#if post.excerpt}
+        <p class="mt-1 opacity-80">{post.excerpt}</p>
+      {/if}
       <div class="mt-2 flex flex-wrap gap-1">
         {#each post.tags as tag}<Chip>{tag}</Chip>{/each}
       </div>

@@ -23,8 +23,7 @@ postSchema.index({ status: 1, publishedAt: -1 });
 
 export type PostDoc = InferSchemaType<typeof postSchema>;
 
-export const Post: Model<PostDoc> =
-  (mongoose.models.Post as Model<PostDoc>) ?? mongoose.model<PostDoc>('Post', postSchema);
+export const Post: Model<PostDoc> = (mongoose.models.Post as Model<PostDoc>) ?? mongoose.model<PostDoc>('Post', postSchema);
 
 export function requireAdmin() {
   const { locals } = getRequestEvent();

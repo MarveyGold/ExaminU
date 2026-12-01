@@ -3,7 +3,7 @@
   let { children } = $props();
 </script>
 
-<App theme="material">
+<App theme="ios">
   <Page>
     <svelte:boundary>
       {@render children()}
