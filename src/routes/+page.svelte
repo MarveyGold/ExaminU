@@ -19,7 +19,7 @@
           }
         });
       },
-      { threshold: 0.4 },
+      { threshold: 0.5 },
     );
 
     document.querySelectorAll(".reveal").forEach((el: Element) => {
