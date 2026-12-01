@@ -38,14 +38,16 @@
       }}
       titleClass="!font-bold !text-white"
     />
-    <Searchbar
-      onInput={handleSearch}
-      value={searchQuery}
-      onClear={handleClear}
-      class="  !bg-[#161026] max-w-150 !mx-auto rounded-3xl"
-      disableButton={!searchQuery}
-      onDisable={handleDisable}
-    />
+    <div class="max-w-150 mx-auto">
+      <Searchbar
+        onInput={handleSearch}
+        value={searchQuery}
+        onClear={handleClear}
+        class="rounded-3xl"
+        disableButton={!searchQuery}
+        onDisable={handleDisable}
+      />
+    </div>
   </div>
 
   <div class="faculty-grid">
@@ -77,6 +79,7 @@
   :global(.k-page) {
     padding: 80px 16px 20dvh;
     background: linear-gradient(to bottom, #0f0a1e, #1a1030, #0f0a1e);
+    overflow-x: hidden;
   }
   :global(.bg-gradient-to-b) {
     display: none;
@@ -157,11 +160,13 @@
   }
   :global(.k-searchbar input) {
     padding-left: 44px !important;
+    border-radius: 24px !important;
   }
 
   :global(.k-searchbar svg) {
     width: 16px;
     height: 16px;
+    color: #fff !important;
   }
   :global(.k-searchbar input) {
     color: #fff !important;
@@ -169,16 +174,6 @@
     line-height: 1.5;
   }
 
-  :global(.k-searchbar input::placeholder) {
-    color: rgb(255 255 255 / 55%) !important;
-    opacity: 1 !important;
-  }
-
-  :global(.k-searchbar .k-glass > span svg) {
-    width: 18px !important;
-    height: 18px !important;
-    opacity: 0.7 !important;
-  }
   .start-link {
     width: 100%;
     max-width: 600px;
@@ -186,6 +181,13 @@
   :global(.k-searchbar .k-glass) {
     background: #161026 !important;
     box-shadow: none !important;
+    max-width: 80vw;
+    margin: auto;
+  }
+
+  :global(.k-searchbar > div),
+  :global(.k-searchbar input) {
+    background: #161026 !important;
   }
   :global(.footerButton) {
     width: 100%;

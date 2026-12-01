@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 @import 'konsta/svelte/theme.css';
 
+@import "framework7-icons/css/framework7-icons.css";
+
 /* src/app.css */
 .reveal {
   opacity: 0;
