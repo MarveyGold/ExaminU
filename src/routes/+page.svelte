@@ -245,11 +245,12 @@
           <li><a href="/app">{cta}</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#contact">Feedback</a></li>
+<li><a href="/blog">Blog</a></li>
         </ul>
       </nav>
     </div>
     <p class="wrap legal">
-      © {year} ExaminU · Illustrations and icons by
+      © {year} ExaminU · Built by <a href="https://x.com/MarveyGold" target="_blank" rel="noopener noreferrer">Marvey Gold </a> <br /> Illustrations and icons by
       <a
         href="https://www.freepik.com"
         target="_blank"
