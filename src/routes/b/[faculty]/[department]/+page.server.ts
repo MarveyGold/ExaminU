@@ -1,3 +1,4 @@
+
 import Department from "#lib/server/models/department.model.ts";
 import Course from "#lib/server/models/course.model.ts";
 import Faculty from "#lib/server/models/faculty.model.ts";
@@ -19,10 +20,14 @@ export const load: PageServerLoad = async ({ params, url }) => {
   const { faculty, department } = params;
   const level = url.searchParams.get("level") ?? "100";
 
-  const foundDepartment = await Department.findOne({
-    code: department,
-    facultyCode: faculty,
-  }).lean();
+  const [foundDepartment, facultyDoc] = await Promise.all([
+    Department.findOne({
+      code: department,
+      facultyCode: faculty,
+    }).lean(),
+
+    Faculty.findOne({ code: faculty }).lean(),
+  ]);
 
   if (!foundDepartment) {
     return {
@@ -33,7 +38,7 @@ export const load: PageServerLoad = async ({ params, url }) => {
         "100level": [],
         "200level": [],
       } satisfies GroupedCourses,
-      facultyName: faculty,
+      facultyName: facultyDoc?.name ?? faculty,
       departmentName: department,
     };
   }
@@ -43,7 +48,9 @@ export const load: PageServerLoad = async ({ params, url }) => {
     : [];
 
   const courseDocs = courseCodes.length
-    ? await Course.find({ code: { $in: courseCodes } }).lean()
+    ? await Course.find({
+        code: { $in: courseCodes },
+      }).lean()
     : [];
 
   const courses: GroupedCourses = {
@@ -63,8 +70,6 @@ export const load: PageServerLoad = async ({ params, url }) => {
       });
     }
   }
-
-  const facultyDoc = await Faculty.findOne({ code: faculty }).lean();
 
   return {
     faculty,
