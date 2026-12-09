@@ -17,14 +17,18 @@
   let departmentName = $derived(data.departmentName);
   let level = $derived(data.level);
   let courses = $derived(data.courses);
-  await faculty.set(data.faculty);
-  await department.set(data.department);
+  await Promise.all([
+  faculty.set(data.faculty),
+  department.set(data.department),
+]);
 
   let selected = $state(null);
   onMount(() => {
-    preloadData(`/b/${data.faculty}/${data.department}?level=100`);
-    preloadData(`/b/${data.faculty}/${data.department}?level=100`);
-  });
+  Promise.all([
+    preloadData(`/b/${data.faculty}/${data.department}?level=100`),
+    preloadData(`/b/${data.faculty}/${data.department}?level=200`),
+  ]);
+});
   $effect(() => {
     Level.set(level);
   });
