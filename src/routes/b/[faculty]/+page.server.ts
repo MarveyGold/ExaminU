@@ -5,10 +5,19 @@ import type { PageServerLoad } from "./$types";
 export const load: PageServerLoad = async ({ params }) => {
   const { faculty } = params;
 
-  const foundFaculty = await Faculty.findOne({ code: faculty }).lean();
-  if (!foundFaculty) return { faculty, facultyName: faculty, departmentNames: [], departmentList: [] };
+  const [foundFaculty, departments] = await Promise.all([
+    Faculty.findOne({ code: faculty }).lean(),
+    Department.find({ facultyCode: faculty }).lean(),
+  ]);
 
-  const departments = await Department.find({ facultyCode: faculty }).lean();
+  if (!foundFaculty) {
+    return {
+      faculty,
+      facultyName: faculty,
+      departmentNames: [],
+      departmentList: [],
+    };
+  }
 
   return {
     faculty,
